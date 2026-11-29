@@ -1,0 +1,1111 @@
+{
+  "protocol": "milestone1_offline_paired_v1",
+  "runs": [
+    {
+      "case_id": "C01",
+      "projection_ns": 916720,
+      "eligibility_exclusions": {
+        "missing": 2,
+        "outside_feature_schema": 2
+      },
+      "arms": {
+        "operational_only": {
+          "processing_ns": 274683,
+          "outcome": "ranked",
+          "candidates": [
+            {
+              "cause": "backend_unavailable",
+              "score": 80,
+              "supporting_evidence": [
+                "O001",
+                "O004"
+              ],
+              "contradicting_evidence": [],
+              "component": "backend",
+              "dependency_explanation": "backend is reachable from upstream along caller \u2192 dependency edges; caller communication errors may be propagated symptoms.",
+              "rule_contributions": [
+                {
+                  "rule": "component_stopped",
+                  "points": 60,
+                  "evidence_ids": [
+                    "O001"
+                  ],
+                  "explanation": "Observed stopped component is direct failure evidence.",
+                  "association_status": "confirmed"
+                },
+                {
+                  "rule": "probe_failed",
+                  "points": 20,
+                  "evidence_ids": [
+                    "O004"
+                  ],
+                  "explanation": "A failed probe supports unavailability but does not identify its mechanism.",
+                  "association_status": "confirmed"
+                }
+              ],
+              "limitations": []
+            },
+            {
+              "cause": "network_policy_denial",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream \u2192 backend",
+              "dependency_explanation": "A policy disruption on upstream \u2192 backend can prevent calls while the dependency remains healthy.",
+              "rule_contributions": [],
+              "limitations": [
+                "Policy denial requires both matching enforcement evidence and failed communication.",
+                "Independent dependency health is unavailable; policy attribution remains tentative.",
+                "Confirmed enforcement-before-failure ordering is not established.",
+                "DROP counters do not alone prove which request was blocked or why the rule existed."
+              ]
+            },
+            {
+              "cause": "upstream_unavailable",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream",
+              "dependency_explanation": "upstream is the affected caller.",
+              "rule_contributions": [],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "O001",
+              "category": "container",
+              "signal": "backend_container_state",
+              "value": "exited",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "container_snapshot",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:04.926981+00:00",
+              "observation_end": "2000-01-01T00:00:04.997479+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O002",
+              "category": "application",
+              "signal": "upstream_http_status",
+              "value": 502,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": null,
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05+00:00",
+              "observation_end": "2000-01-01T00:00:05.136372+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O003",
+              "category": "application_log",
+              "signal": "dependency_request_failed",
+              "value": true,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": "2000-01-01T00:00:05.133931+00:00",
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "application_log",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": null,
+              "observation_end": null,
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O004",
+              "category": "service_health",
+              "signal": "backend_probe_http_status",
+              "value": "000",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05.137678+00:00",
+              "observation_end": "2000-01-01T00:00:05.251967+00:00",
+              "provenance": {},
+              "issues": []
+            }
+          ],
+          "decision": "backend_unavailable",
+          "supported_ranks": [
+            "backend_unavailable"
+          ],
+          "metrics": {
+            "top1": true,
+            "top3": true,
+            "classification_correct": true,
+            "false_security_attribution": false
+          }
+        },
+        "operational_dependencies": {
+          "processing_ns": 258979,
+          "outcome": "ranked",
+          "candidates": [
+            {
+              "cause": "backend_unavailable",
+              "score": 110,
+              "supporting_evidence": [
+                "O001",
+                "O002",
+                "O003",
+                "O004"
+              ],
+              "contradicting_evidence": [],
+              "component": "backend",
+              "dependency_explanation": "backend is reachable from upstream along caller \u2192 dependency edges; caller communication errors may be propagated symptoms.",
+              "rule_contributions": [
+                {
+                  "rule": "component_stopped",
+                  "points": 60,
+                  "evidence_ids": [
+                    "O001"
+                  ],
+                  "explanation": "Observed stopped component is direct failure evidence.",
+                  "association_status": "confirmed"
+                },
+                {
+                  "rule": "probe_failed",
+                  "points": 20,
+                  "evidence_ids": [
+                    "O004"
+                  ],
+                  "explanation": "A failed probe supports unavailability but does not identify its mechanism.",
+                  "association_status": "confirmed"
+                },
+                {
+                  "rule": "dependency_propagation",
+                  "points": 20,
+                  "evidence_ids": [
+                    "O001",
+                    "O002",
+                    "O003",
+                    "O004"
+                  ],
+                  "explanation": "Direct component failure can explain failed calls toward this dependency, including multi-hop paths.",
+                  "association_status": "confirmed"
+                },
+                {
+                  "rule": "failure_precedes_symptom",
+                  "points": 10,
+                  "evidence_ids": [
+                    "O001",
+                    "O002",
+                    "O003"
+                  ],
+                  "explanation": "Confirmed failure ends at or before a caller symptom; collection time is not used.",
+                  "association_status": "confirmed"
+                }
+              ],
+              "limitations": []
+            },
+            {
+              "cause": "network_policy_denial",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream \u2192 backend",
+              "dependency_explanation": "A policy disruption on upstream \u2192 backend can prevent calls while the dependency remains healthy.",
+              "rule_contributions": [],
+              "limitations": [
+                "Policy denial requires both matching enforcement evidence and failed communication.",
+                "Independent dependency health is unavailable; policy attribution remains tentative.",
+                "Confirmed enforcement-before-failure ordering is not established.",
+                "DROP counters do not alone prove which request was blocked or why the rule existed."
+              ]
+            },
+            {
+              "cause": "upstream_unavailable",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream",
+              "dependency_explanation": "upstream is the affected caller.",
+              "rule_contributions": [],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "O001",
+              "category": "container",
+              "signal": "backend_container_state",
+              "value": "exited",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "container_snapshot",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:04.926981+00:00",
+              "observation_end": "2000-01-01T00:00:04.997479+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O002",
+              "category": "application",
+              "signal": "upstream_http_status",
+              "value": 502,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": null,
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05+00:00",
+              "observation_end": "2000-01-01T00:00:05.136372+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O003",
+              "category": "application_log",
+              "signal": "dependency_request_failed",
+              "value": true,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": "2000-01-01T00:00:05.133931+00:00",
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "application_log",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": null,
+              "observation_end": null,
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O004",
+              "category": "service_health",
+              "signal": "backend_probe_http_status",
+              "value": "000",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05.137678+00:00",
+              "observation_end": "2000-01-01T00:00:05.251967+00:00",
+              "provenance": {},
+              "issues": []
+            }
+          ],
+          "decision": "backend_unavailable",
+          "supported_ranks": [
+            "backend_unavailable"
+          ],
+          "metrics": {
+            "top1": true,
+            "top3": true,
+            "classification_correct": true,
+            "false_security_attribution": false
+          }
+        },
+        "operational_dependencies_security": {
+          "processing_ns": 233189,
+          "outcome": "ranked",
+          "candidates": [
+            {
+              "cause": "backend_unavailable",
+              "score": 110,
+              "supporting_evidence": [
+                "O001",
+                "O002",
+                "O003",
+                "O004"
+              ],
+              "contradicting_evidence": [],
+              "component": "backend",
+              "dependency_explanation": "backend is reachable from upstream along caller \u2192 dependency edges; caller communication errors may be propagated symptoms.",
+              "rule_contributions": [
+                {
+                  "rule": "component_stopped",
+                  "points": 60,
+                  "evidence_ids": [
+                    "O001"
+                  ],
+                  "explanation": "Observed stopped component is direct failure evidence.",
+                  "association_status": "confirmed"
+                },
+                {
+                  "rule": "probe_failed",
+                  "points": 20,
+                  "evidence_ids": [
+                    "O004"
+                  ],
+                  "explanation": "A failed probe supports unavailability but does not identify its mechanism.",
+                  "association_status": "confirmed"
+                },
+                {
+                  "rule": "dependency_propagation",
+                  "points": 20,
+                  "evidence_ids": [
+                    "O001",
+                    "O002",
+                    "O003",
+                    "O004"
+                  ],
+                  "explanation": "Direct component failure can explain failed calls toward this dependency, including multi-hop paths.",
+                  "association_status": "confirmed"
+                },
+                {
+                  "rule": "failure_precedes_symptom",
+                  "points": 10,
+                  "evidence_ids": [
+                    "O001",
+                    "O002",
+                    "O003"
+                  ],
+                  "explanation": "Confirmed failure ends at or before a caller symptom; collection time is not used.",
+                  "association_status": "confirmed"
+                }
+              ],
+              "limitations": []
+            },
+            {
+              "cause": "network_policy_denial",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream \u2192 backend",
+              "dependency_explanation": "A policy disruption on upstream \u2192 backend can prevent calls while the dependency remains healthy.",
+              "rule_contributions": [],
+              "limitations": [
+                "Policy denial requires both matching enforcement evidence and failed communication.",
+                "Independent dependency health is unavailable; policy attribution remains tentative.",
+                "Confirmed enforcement-before-failure ordering is not established.",
+                "DROP counters do not alone prove which request was blocked or why the rule existed."
+              ]
+            },
+            {
+              "cause": "upstream_unavailable",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream",
+              "dependency_explanation": "upstream is the affected caller.",
+              "rule_contributions": [],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "O001",
+              "category": "container",
+              "signal": "backend_container_state",
+              "value": "exited",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "container_snapshot",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:04.926981+00:00",
+              "observation_end": "2000-01-01T00:00:04.997479+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O002",
+              "category": "application",
+              "signal": "upstream_http_status",
+              "value": 502,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": null,
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05+00:00",
+              "observation_end": "2000-01-01T00:00:05.136372+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O003",
+              "category": "application_log",
+              "signal": "dependency_request_failed",
+              "value": true,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": "2000-01-01T00:00:05.133931+00:00",
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "application_log",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": null,
+              "observation_end": null,
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O004",
+              "category": "service_health",
+              "signal": "backend_probe_http_status",
+              "value": "000",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05.137678+00:00",
+              "observation_end": "2000-01-01T00:00:05.251967+00:00",
+              "provenance": {},
+              "issues": []
+            }
+          ],
+          "decision": "backend_unavailable",
+          "supported_ranks": [
+            "backend_unavailable"
+          ],
+          "metrics": {
+            "top1": true,
+            "top3": true,
+            "classification_correct": true,
+            "false_security_attribution": false
+          }
+        }
+      },
+      "capture": "20261110T075622-operational-35ca6706def5",
+      "assessment": {
+        "validity": "valid",
+        "validity_reason": "Recorded intervention and impact agree",
+        "expected_cause": "backend_unavailable",
+        "expected_category": "operational",
+        "recovery": {
+          "probe_success": true,
+          "reported_verified": true,
+          "firewall_rule_removed": null,
+          "cleanup_errors": null
+        }
+      },
+      "paired_differences": {
+        "operational_dependencies_minus_operational_only": {
+          "top1": 0,
+          "top3": 0,
+          "classification_correct": 0,
+          "false_security_attribution": 0,
+          "processing_ns": -15704
+        },
+        "operational_dependencies_security_minus_operational_dependencies": {
+          "top1": 0,
+          "top3": 0,
+          "classification_correct": 0,
+          "false_security_attribution": 0,
+          "processing_ns": -25790
+        }
+      }
+    },
+    {
+      "case_id": "C02",
+      "projection_ns": 762347,
+      "eligibility_exclusions": {
+        "outside_feature_schema": 2
+      },
+      "arms": {
+        "operational_only": {
+          "processing_ns": 230616,
+          "outcome": "insufficient_evidence",
+          "candidates": [
+            {
+              "cause": "network_policy_denial",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream \u2192 backend",
+              "dependency_explanation": "A policy disruption on upstream \u2192 backend can prevent calls while the dependency remains healthy.",
+              "rule_contributions": [],
+              "limitations": [
+                "Policy denial requires both matching enforcement evidence and failed communication.",
+                "Confirmed enforcement-before-failure ordering is not established.",
+                "DROP counters do not alone prove which request was blocked or why the rule existed."
+              ]
+            },
+            {
+              "cause": "upstream_unavailable",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream",
+              "dependency_explanation": "upstream is the affected caller.",
+              "rule_contributions": [],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            },
+            {
+              "cause": "backend_unavailable",
+              "score": -40,
+              "supporting_evidence": [],
+              "contradicting_evidence": [
+                "O001",
+                "O004",
+                "O005"
+              ],
+              "component": "backend",
+              "dependency_explanation": "backend is reachable from upstream along caller \u2192 dependency edges; caller communication errors may be propagated symptoms.",
+              "rule_contributions": [
+                {
+                  "rule": "component_healthy",
+                  "points": -40,
+                  "evidence_ids": [
+                    "O001",
+                    "O004",
+                    "O005"
+                  ],
+                  "explanation": "Observed healthy component contradicts unavailability.",
+                  "association_status": "confirmed"
+                }
+              ],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "O001",
+              "category": "container",
+              "signal": "backend_container_state",
+              "value": "running",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "container_snapshot",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:04.420107+00:00",
+              "observation_end": "2000-01-01T00:00:04.482508+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O002",
+              "category": "application",
+              "signal": "upstream_http_status",
+              "value": 502,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": null,
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05+00:00",
+              "observation_end": "2000-01-01T00:00:07.115567+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O003",
+              "category": "application_log",
+              "signal": "dependency_request_failed",
+              "value": true,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": "2000-01-01T00:00:07.112340+00:00",
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "application_log",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": null,
+              "observation_end": null,
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O004",
+              "category": "service_health",
+              "signal": "backend_healthy",
+              "value": true,
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "health_response",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:07.647113+00:00",
+              "observation_end": "2000-01-01T00:00:07.766906+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O005",
+              "category": "service_health",
+              "signal": "backend_probe_http_status",
+              "value": "200",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "http_status",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:07.647113+00:00",
+              "observation_end": "2000-01-01T00:00:07.766906+00:00",
+              "provenance": {},
+              "issues": []
+            }
+          ],
+          "decision": null,
+          "supported_ranks": [],
+          "metrics": {
+            "top1": false,
+            "top3": false,
+            "classification_correct": false,
+            "false_security_attribution": null
+          }
+        },
+        "operational_dependencies": {
+          "processing_ns": 281733,
+          "outcome": "insufficient_evidence",
+          "candidates": [
+            {
+              "cause": "network_policy_denial",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream \u2192 backend",
+              "dependency_explanation": "A policy disruption on upstream \u2192 backend can prevent calls while the dependency remains healthy.",
+              "rule_contributions": [],
+              "limitations": [
+                "Policy denial requires both matching enforcement evidence and failed communication.",
+                "Confirmed enforcement-before-failure ordering is not established.",
+                "DROP counters do not alone prove which request was blocked or why the rule existed."
+              ]
+            },
+            {
+              "cause": "upstream_unavailable",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream",
+              "dependency_explanation": "upstream is the affected caller.",
+              "rule_contributions": [],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            },
+            {
+              "cause": "backend_unavailable",
+              "score": -40,
+              "supporting_evidence": [],
+              "contradicting_evidence": [
+                "O001",
+                "O004",
+                "O005"
+              ],
+              "component": "backend",
+              "dependency_explanation": "backend is reachable from upstream along caller \u2192 dependency edges; caller communication errors may be propagated symptoms.",
+              "rule_contributions": [
+                {
+                  "rule": "component_healthy",
+                  "points": -40,
+                  "evidence_ids": [
+                    "O001",
+                    "O004",
+                    "O005"
+                  ],
+                  "explanation": "Observed healthy component contradicts unavailability.",
+                  "association_status": "confirmed"
+                }
+              ],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "O001",
+              "category": "container",
+              "signal": "backend_container_state",
+              "value": "running",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "container_snapshot",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:04.420107+00:00",
+              "observation_end": "2000-01-01T00:00:04.482508+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O002",
+              "category": "application",
+              "signal": "upstream_http_status",
+              "value": 502,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": null,
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05+00:00",
+              "observation_end": "2000-01-01T00:00:07.115567+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O003",
+              "category": "application_log",
+              "signal": "dependency_request_failed",
+              "value": true,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": "2000-01-01T00:00:07.112340+00:00",
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "application_log",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": null,
+              "observation_end": null,
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O004",
+              "category": "service_health",
+              "signal": "backend_healthy",
+              "value": true,
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "health_response",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:07.647113+00:00",
+              "observation_end": "2000-01-01T00:00:07.766906+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O005",
+              "category": "service_health",
+              "signal": "backend_probe_http_status",
+              "value": "200",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "http_status",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:07.647113+00:00",
+              "observation_end": "2000-01-01T00:00:07.766906+00:00",
+              "provenance": {},
+              "issues": []
+            }
+          ],
+          "decision": null,
+          "supported_ranks": [],
+          "metrics": {
+            "top1": false,
+            "top3": false,
+            "classification_correct": false,
+            "false_security_attribution": null
+          }
+        },
+        "operational_dependencies_security": {
+          "processing_ns": 269313,
+          "outcome": "ranked",
+          "candidates": [
+            {
+              "cause": "network_policy_denial",
+              "score": 85,
+              "supporting_evidence": [
+                "O001",
+                "O002",
+                "O003",
+                "O004",
+                "O005",
+                "P001"
+              ],
+              "contradicting_evidence": [],
+              "component": "upstream \u2192 backend",
+              "dependency_explanation": "A policy disruption on upstream \u2192 backend can prevent calls while the dependency remains healthy.",
+              "rule_contributions": [
+                {
+                  "rule": "enforcement_with_failed_communication",
+                  "points": 65,
+                  "evidence_ids": [
+                    "O002",
+                    "O003",
+                    "P001"
+                  ],
+                  "explanation": "Matching directed enforcement activity and failed communication jointly support policy disruption; a counter alone is insufficient.",
+                  "association_status": "confirmed"
+                },
+                {
+                  "rule": "healthy_dependency",
+                  "points": 20,
+                  "evidence_ids": [
+                    "O001",
+                    "O002",
+                    "O003",
+                    "O004",
+                    "O005",
+                    "P001"
+                  ],
+                  "explanation": "A healthy dependency supports a path-level explanation only after enforcement and failed-call evidence coexist.",
+                  "association_status": "confirmed"
+                }
+              ],
+              "limitations": [
+                "Confirmed enforcement-before-failure ordering is not established.",
+                "DROP counters do not alone prove which request was blocked or why the rule existed."
+              ]
+            },
+            {
+              "cause": "upstream_unavailable",
+              "score": 0,
+              "supporting_evidence": [],
+              "contradicting_evidence": [],
+              "component": "upstream",
+              "dependency_explanation": "upstream is the affected caller.",
+              "rule_contributions": [],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            },
+            {
+              "cause": "backend_unavailable",
+              "score": -40,
+              "supporting_evidence": [],
+              "contradicting_evidence": [
+                "O001",
+                "O004",
+                "O005"
+              ],
+              "component": "backend",
+              "dependency_explanation": "backend is reachable from upstream along caller \u2192 dependency edges; caller communication errors may be propagated symptoms.",
+              "rule_contributions": [
+                {
+                  "rule": "component_healthy",
+                  "points": -40,
+                  "evidence_ids": [
+                    "O001",
+                    "O004",
+                    "O005"
+                  ],
+                  "explanation": "Observed healthy component contradicts unavailability.",
+                  "association_status": "confirmed"
+                }
+              ],
+              "limitations": [
+                "No direct component failure observation; caller errors alone do not identify this service as the cause."
+              ]
+            }
+          ],
+          "evidence": [
+            {
+              "evidence_id": "O001",
+              "category": "container",
+              "signal": "backend_container_state",
+              "value": "running",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "container_snapshot",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:04.420107+00:00",
+              "observation_end": "2000-01-01T00:00:04.482508+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "P001",
+              "category": "network",
+              "signal": "firewall_drop_delta",
+              "value": 2,
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "firewall_counter_delta",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:04.484645+00:00",
+              "observation_end": "2000-01-01T00:00:07.647038+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O002",
+              "category": "application",
+              "signal": "upstream_http_status",
+              "value": 502,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": null,
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "http_status",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:05+00:00",
+              "observation_end": "2000-01-01T00:00:07.115567+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O003",
+              "category": "application_log",
+              "signal": "dependency_request_failed",
+              "value": true,
+              "source": "projected",
+              "request_id": "target",
+              "timestamp": "2000-01-01T00:00:07.112340+00:00",
+              "service": "upstream",
+              "dependency": "backend",
+              "source_type": "application_log",
+              "state": "unhealthy",
+              "collected_at": null,
+              "observation_start": null,
+              "observation_end": null,
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O004",
+              "category": "service_health",
+              "signal": "backend_healthy",
+              "value": true,
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "health_response",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:07.647113+00:00",
+              "observation_end": "2000-01-01T00:00:07.766906+00:00",
+              "provenance": {},
+              "issues": []
+            },
+            {
+              "evidence_id": "O005",
+              "category": "service_health",
+              "signal": "backend_probe_http_status",
+              "value": "200",
+              "source": "projected",
+              "request_id": null,
+              "timestamp": null,
+              "service": "backend",
+              "dependency": null,
+              "source_type": "http_status",
+              "state": "healthy",
+              "collected_at": null,
+              "observation_start": "2000-01-01T00:00:07.647113+00:00",
+              "observation_end": "2000-01-01T00:00:07.766906+00:00",
+              "provenance": {},
+              "issues": []
+            }
+          ],
+          "decision": "network_policy_denial",
+          "supported_ranks": [
+            "network_policy_denial"
+          ],
+          "metrics": {
+            "top1": true,
+            "top3": true,
+            "classification_correct": true,
+            "false_security_attribution": null
+          }
+        }
+      },
+      "capture": "20261110T080930-security-44351cfe034d",
+      "assessment": {
+        "validity": "valid",
+        "validity_reason": "Recorded intervention and impact agree",
+        "expected_cause": "network_policy_denial",
+        "expected_category": "network_security",
+        "recovery": {
+          "probe_success": true,
+          "reported_verified": true,
+          "firewall_rule_removed": true,
+          "cleanup_errors": null
+        }
+      },
+      "paired_differences": {
+        "operational_dependencies_minus_operational_only": {
+          "top1": 0,
+          "top3": 0,
+          "classification_correct": 0,
+          "false_security_attribution": null,
+          "processing_ns": 51117
+        },
+        "operational_dependencies_security_minus_operational_dependencies": {
+          "top1": 1,
+          "top3": 1,
+          "classification_correct": 1,
+          "false_security_attribution": null,
+          "processing_ns": -12420
+        }
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@ class EvidenceReaderTests(unittest.TestCase):
         self.assertEqual(signals["upstream_http_status"], 502)
         self.assertEqual(signals["backend_probe_http_status"], "000")
         self.assertEqual(signals["backend_container_state"], "exited")
-        self.assertNotIn("firewall_drop_delta", signals)
+        self.assertIsNone(signals["firewall_drop_delta"])
 
     def test_security_incident(self):
         evidence = load_evidence(ROOT / "tests/fixtures/security")

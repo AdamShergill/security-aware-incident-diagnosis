@@ -1,0 +1,9 @@
+# Pilot-only bindings. !override replaces the milestone ports instead of merging.
+# Requires Docker Compose 2.24.4 or newer.
+services:
+  upstream:
+    ports: !override
+      - "127.0.0.1:18180:8080"
+  backend:
+    ports: !override
+      - "127.0.0.1:18181:8080"

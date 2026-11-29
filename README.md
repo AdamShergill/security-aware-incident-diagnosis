@@ -28,9 +28,15 @@ The prototype contains:
 
 The diagnosis engine operates on captured evidence rather than continuously monitoring running services.
 
+An explicit directed service graph models `upstream → backend` (caller → dependency). The CLI loads `config/dependencies.json` without Docker and includes the validated topology in reports. See [the dependency graph API and configuration](docs/dependency-graph.md) for traversal semantics, validation, and `--graph` usage. Graph loading itself does not change diagnosis scores; Phase 4 ranking now uses the graph explicitly.
+
+Explainable dependency-aware ranking evaluates initiating component failures and directed network paths using health, propagation, temporal order, failed calls, enforcement activity, and contradictions. Scores are heuristic points. See [ranking rules, evidence policy, and ambiguity](docs/ranking.md).
+
+Temporal and service-aware correlation selects evidence before ranking. The CLI defaults to labelled legacy compatibility for the original undated captures. Use `--correlation-mode strict`, `--request-id`, and explicit `--window-start` / `--window-end` UTC bounds for strict correlation; ambiguous requests require selection. See [correlation semantics and capture metadata](docs/correlation.md).
+
 ## Requirements
 
-For evidence replay and automated tests:
+For core evidence replay:
 
 - Linux, macOS, or Windows with a compatible Python environment
 - Python 3.12 or later
@@ -51,7 +57,7 @@ For reproducing the network-security experiment:
 
 The Docker images use `python:3.12-slim`.
 
-The prototype's Python diagnosis modules use the Python standard library.
+The prototype's Python diagnosis modules use the Python standard library. The full test suite and experiment verifier currently require Unix `fcntl`; live namespace experiments require native Linux.
 
 ## Quick Start — Evidence Replay
 
@@ -118,73 +124,34 @@ curl http://127.0.0.1:18080/request
 
 Under normal operating conditions, the upstream service should communicate successfully with the backend.
 
-## Network-Security Fault Experiment
+## Live Operational and Network-Security Experiments
 
-The security experiment deliberately introduces a temporary firewall rule inside the upstream container's network namespace.
-
-The rule blocks outgoing TCP communication to the backend on port 8080.
-
-**Important:** Run this experiment only on an authorized local development environment.
-
-First, ensure both services are running:
+The shared workflow runs baseline readiness, a controlled fault, fresh evidence
+collection, strict diagnosis, and verified recovery against the existing local
+Docker Compose application.
 
 ```bash
-docker compose up -d --build
-```
+python3 -m diagnosis.experiments operational --dry-run
+python3 -m diagnosis.experiments operational --check
+python3 -m diagnosis.experiments operational
 
-Then execute:
-
-```bash
+# In the same terminal, authenticate before the namespace-scoped security run:
+sudo -v
+python3 -m diagnosis.experiments security --check
 bash scripts/run_security_fault.sh
 ```
 
-The script:
+Each run creates a unique directory under `results/`, preserving evidence and
+keeping expected cause/category in a separate manifest. Live runs require strict
+UTC correlation and compare diagnosis with independent injection ground truth.
+Cleanup restores the backend or removes the exact namespace-scoped rule, then
+verifies both health checks and an end-to-end request.
 
-1. Identifies the upstream container's process and the backend's IP address.
-2. Verifies that the upstream container uses a separate network namespace.
-3. Inserts a targeted firewall DROP rule.
-4. Captures firewall counters before and after an upstream request.
-5. Records the upstream response and backend health.
-6. Collects application logs.
-7. Removes the experiment rule during cleanup.
-
-Generated observations are written to:
-
-`results/security-001/`
-
-Run the diagnosis engine against the captured evidence:
-
-```bash
-python3 -m diagnosis results/security-001
-```
-
-The expected highest-ranked hypothesis is:
-
-`network_policy_denial`
-
-The experiment requires the default Compose project and container names defined in the repository.
-
-## Operational Failure Experiment
-
-The operational scenario represents a backend service failure.
-
-Previously captured evidence is provided in:
-
-`tests/fixtures/operational/`
-
-Run:
-
-```bash
-python3 -m diagnosis tests/fixtures/operational
-```
-
-The expected highest-ranked hypothesis is:
-
-`backend_unavailable`
-
-The captured evidence includes an upstream HTTP 502 response, a failed backend health probe, an exited backend container, and related application logs.
-
-A dedicated automated script for reproducing this fault is not currently included.
+See [experiment prerequisites, artifacts, live tests, and recovery](docs/experiments.md).
+Both operational and security live runs passed, including strict temporal
+correlation and recovery. Final QA replays the preserved captures independently;
+a fresh privileged run requires credentials in the current terminal. Saved
+fixture replay remains available through the Quick Start commands above.
 
 ## Automated Tests
 
@@ -194,7 +161,9 @@ From the project root, run:
 python3 -m unittest discover -s tests -v
 ```
 
-The current test suite contains 19 tests covering evidence extraction, event correlation, container-state parsing, firewall-rule matching, and incident diagnosis.
+The test suite covers evidence normalization and validation, malformed and missing inputs, timestamp boundaries, repeated observations, event correlation, container-state parsing, firewall-rule matching, and incident diagnosis.
+
+See [the normalized evidence schema](docs/evidence-schema.md) for field contracts, observation states, timestamp semantics, provenance, and compatibility changes.
 
 ## Prototype Validation Results
 
@@ -205,7 +174,7 @@ Two controlled incident scenarios were evaluated using previously captured evide
 | Backend service failure | `backend_unavailable` | `backend_unavailable` | PASS |
 | Network-security disruption | `network_policy_denial` | `network_policy_denial` | PASS |
 
-Each generated report contained six evidence records.
+The historical validation reports each contained six evidence records. Current reports also include explicit missing-artifact records; see the normalized evidence schema.
 
 The network-security scenario included these observations:
 
@@ -213,7 +182,7 @@ The network-security scenario included these observations:
 - Backend healthy: `True`
 - Increase in firewall DROP counter: `2`
 
-The results demonstrate that the prototype correctly distinguishes the two recorded incidents.
+The historical results demonstrate that the prototype distinguished the two recorded incidents. Phase 4 preserves those supported top causes with explainable scoring; the historical scores and evidence counts are not current ranking contracts.
 
 These results do not establish accuracy across arbitrary distributed systems or previously unseen incident types.
 
@@ -240,3 +209,7 @@ The generated files under `results/` remain available locally and are excluded f
 ## Project Status
 
 This repository contains a working COMP 8800 technical feasibility prototype with reproducible evidence fixtures, automated regression tests, and recorded diagnosis validation results.
+
+## Milestone 1 Submission
+
+See [final QA](submission/milestone1/QA_REPORT.md), [technical summary](submission/milestone1/TECHNICAL_SUMMARY.md), and [reproducible demonstration](submission/milestone1/DEMO.md). The exact submission inventory is in `submission/milestone1/FILES.txt`; captured evidence remains unchanged.

@@ -1,0 +1,6 @@
+{
+  "services": ["upstream", "backend"],
+  "dependencies": [
+    {"caller": "upstream", "dependency": "backend"}
+  ]
+}
