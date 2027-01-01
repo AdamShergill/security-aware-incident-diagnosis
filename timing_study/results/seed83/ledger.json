@@ -1,0 +1,183 @@
+{
+  "connection": true,
+  "seed": 83,
+  "order": [
+    "H",
+    "T",
+    "P",
+    "S"
+  ],
+  "later_us": 4000000,
+  "attempts": [
+    {
+      "condition": "H",
+      "execution": "collected",
+      "valid": true,
+      "oracle_reason": "Target path remained healthy with the planned control action",
+      "failure_us": 16501,
+      "at_failure": {
+        "decisions": {
+          "operational_only": "no_fault",
+          "operational_dependencies": "no_fault",
+          "operational_dependencies_security": "no_fault",
+          "direct_health": "no_fault",
+          "security_plus_timing": "no_fault",
+          "security_timing_connection": "no_fault"
+        },
+        "timing_complete": false,
+        "visible_events": [],
+        "connection_observed": false
+      },
+      "later": {
+        "decisions": {
+          "operational_only": "no_fault",
+          "operational_dependencies": "no_fault",
+          "operational_dependencies_security": "no_fault",
+          "direct_health": "no_fault",
+          "security_plus_timing": "no_fault",
+          "security_timing_connection": "no_fault"
+        },
+        "timing_complete": true,
+        "visible_events": [
+          "dependency_request_started",
+          "dependency_request_succeeded",
+          "request_received",
+          "response_ready"
+        ],
+        "connection_observed": true
+      },
+      "cleanup": "passed",
+      "recovery": "passed",
+      "reset": "passed",
+      "collector_errors": []
+    },
+    {
+      "condition": "T",
+      "execution": "collected",
+      "valid": true,
+      "oracle_reason": "Policy unchanged and target SYN observed after the failed response",
+      "failure_us": 2013462,
+      "at_failure": {
+        "decisions": {
+          "operational_only": "insufficient_evidence",
+          "operational_dependencies": "insufficient_evidence",
+          "operational_dependencies_security": "insufficient_evidence",
+          "direct_health": "abstain",
+          "security_plus_timing": "insufficient_evidence",
+          "security_timing_connection": "insufficient_evidence"
+        },
+        "timing_complete": false,
+        "visible_events": [
+          "dependency_request_started"
+        ],
+        "connection_observed": false
+      },
+      "later": {
+        "decisions": {
+          "operational_only": "insufficient_evidence",
+          "operational_dependencies": "insufficient_evidence",
+          "operational_dependencies_security": "insufficient_evidence",
+          "direct_health": "abstain",
+          "security_plus_timing": "insufficient_evidence",
+          "security_timing_connection": "non_policy_path_failure"
+        },
+        "timing_complete": false,
+        "visible_events": [
+          "dependency_request_failed",
+          "dependency_request_started"
+        ],
+        "connection_observed": true
+      },
+      "cleanup": "passed",
+      "recovery": "passed",
+      "reset": "passed",
+      "collector_errors": []
+    },
+    {
+      "condition": "P",
+      "execution": "collected",
+      "valid": true,
+      "oracle_reason": "Scoped policy readback, in-flight socket and covered absent ingress",
+      "failure_us": 2013335,
+      "at_failure": {
+        "decisions": {
+          "operational_only": "insufficient_evidence",
+          "operational_dependencies": "insufficient_evidence",
+          "operational_dependencies_security": "insufficient_evidence",
+          "direct_health": "abstain",
+          "security_plus_timing": "insufficient_evidence",
+          "security_timing_connection": "insufficient_evidence"
+        },
+        "timing_complete": false,
+        "visible_events": [
+          "dependency_request_started"
+        ],
+        "connection_observed": false
+      },
+      "later": {
+        "decisions": {
+          "operational_only": "insufficient_evidence",
+          "operational_dependencies": "insufficient_evidence",
+          "operational_dependencies_security": "network_policy_denial",
+          "direct_health": "abstain",
+          "security_plus_timing": "network_policy_denial",
+          "security_timing_connection": "network_policy_denial"
+        },
+        "timing_complete": false,
+        "visible_events": [
+          "dependency_request_failed",
+          "dependency_request_started"
+        ],
+        "connection_observed": false
+      },
+      "cleanup": "passed",
+      "recovery": "passed",
+      "reset": "passed",
+      "collector_errors": []
+    },
+    {
+      "condition": "S",
+      "execution": "collected",
+      "valid": true,
+      "failure_us": 2014100,
+      "at_failure": {
+        "decisions": {
+          "operational_only": "insufficient_evidence",
+          "operational_dependencies": "insufficient_evidence",
+          "operational_dependencies_security": "insufficient_evidence",
+          "direct_health": "abstain",
+          "security_plus_timing": "insufficient_evidence",
+          "security_timing_connection": "insufficient_evidence"
+        },
+        "timing_complete": false,
+        "visible_events": [
+          "dependency_request_started",
+          "request_received"
+        ],
+        "connection_observed": true
+      },
+      "later": {
+        "decisions": {
+          "operational_only": "insufficient_evidence",
+          "operational_dependencies": "insufficient_evidence",
+          "operational_dependencies_security": "insufficient_evidence",
+          "direct_health": "abstain",
+          "security_plus_timing": "slow_backend_processing",
+          "security_timing_connection": "slow_backend_processing"
+        },
+        "timing_complete": true,
+        "visible_events": [
+          "dependency_request_failed",
+          "dependency_request_started",
+          "request_received",
+          "response_ready"
+        ],
+        "connection_observed": true
+      },
+      "cleanup": "passed",
+      "recovery": "passed",
+      "reset": "passed",
+      "collector_errors": []
+    }
+  ]
+}

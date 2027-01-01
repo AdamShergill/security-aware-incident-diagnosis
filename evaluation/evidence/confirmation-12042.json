@@ -1,0 +1,486 @@
+{
+  "schema_version": "r3a.episodes.v1",
+  "protocol": "matched-incident-v1",
+  "records": [
+    {
+      "episode_id": "e190826322468376559614203147036843774871",
+      "block_id": "b280108268155884488746373104887944208411",
+      "position": 1,
+      "execution": "completed",
+      "telemetry": [
+        {
+          "slot": "t1",
+          "kind": "request_status",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": 502,
+          "start_us": 328,
+          "end_us": 2013347,
+          "collected_us": 2013347
+        },
+        {
+          "slot": "t2",
+          "kind": "dependency_result",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": false,
+          "start_us": 2010465,
+          "end_us": 2010465,
+          "collected_us": 4974638
+        },
+        {
+          "slot": "t3",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "running",
+          "start_us": -499340,
+          "end_us": -418620,
+          "collected_us": -418620
+        },
+        {
+          "slot": "t4",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "running",
+          "start_us": 4500294,
+          "end_us": 4584018,
+          "collected_us": 4584018
+        },
+        {
+          "slot": "t5",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": -499874,
+          "end_us": -492682,
+          "collected_us": -492682
+        },
+        {
+          "slot": "t6",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": 4501067,
+          "end_us": 4508161,
+          "collected_us": 4508161
+        },
+        {
+          "slot": "t7",
+          "kind": "policy_drop_delta",
+          "scope": "shared",
+          "port": 8080,
+          "status": "observed",
+          "value": 2,
+          "start_us": -999572,
+          "end_us": 5990506,
+          "collected_us": 5990506
+        },
+        {
+          "slot": "t8",
+          "kind": "policy_drop_delta",
+          "scope": "other",
+          "port": 18082,
+          "status": "zero",
+          "value": 0,
+          "start_us": -999572,
+          "end_us": 5990506,
+          "collected_us": 5990506
+        }
+      ]
+    },
+    {
+      "episode_id": "e111465176742498345801536676540684815293",
+      "block_id": "b280108268155884488746373104887944208411",
+      "position": 2,
+      "execution": "completed",
+      "telemetry": [
+        {
+          "slot": "t1",
+          "kind": "request_status",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": 502,
+          "start_us": 360,
+          "end_us": 2013803,
+          "collected_us": 2013803
+        },
+        {
+          "slot": "t2",
+          "kind": "dependency_result",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": false,
+          "start_us": 2010844,
+          "end_us": 2010844,
+          "collected_us": 4978959
+        },
+        {
+          "slot": "t3",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "running",
+          "start_us": -499167,
+          "end_us": -435475,
+          "collected_us": -435475
+        },
+        {
+          "slot": "t4",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "running",
+          "start_us": 4500979,
+          "end_us": 4578331,
+          "collected_us": 4578331
+        },
+        {
+          "slot": "t5",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": -499772,
+          "end_us": -492795,
+          "collected_us": -492795
+        },
+        {
+          "slot": "t6",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": 4500390,
+          "end_us": 4509809,
+          "collected_us": 4509809
+        },
+        {
+          "slot": "t7",
+          "kind": "policy_drop_delta",
+          "scope": "shared",
+          "port": 8080,
+          "status": "zero",
+          "value": 0,
+          "start_us": -999705,
+          "end_us": 5956890,
+          "collected_us": 5956890
+        },
+        {
+          "slot": "t8",
+          "kind": "policy_drop_delta",
+          "scope": "other",
+          "port": 18082,
+          "status": "zero",
+          "value": 0,
+          "start_us": -999705,
+          "end_us": 5956890,
+          "collected_us": 5956890
+        }
+      ]
+    },
+    {
+      "episode_id": "e110389953734708136226512955183079466343",
+      "block_id": "b280108268155884488746373104887944208411",
+      "position": 3,
+      "execution": "completed",
+      "telemetry": [
+        {
+          "slot": "t1",
+          "kind": "request_status",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": 329,
+          "end_us": 14417,
+          "collected_us": 14417
+        },
+        {
+          "slot": "t2",
+          "kind": "dependency_result",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": true,
+          "start_us": 12450,
+          "end_us": 12450,
+          "collected_us": 4975530
+        },
+        {
+          "slot": "t3",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "running",
+          "start_us": -499837,
+          "end_us": -429531,
+          "collected_us": -429531
+        },
+        {
+          "slot": "t4",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "running",
+          "start_us": 4501017,
+          "end_us": 4576004,
+          "collected_us": 4576004
+        },
+        {
+          "slot": "t5",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": -498244,
+          "end_us": -491721,
+          "collected_us": -491721
+        },
+        {
+          "slot": "t6",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": 4500277,
+          "end_us": 4508016,
+          "collected_us": 4508016
+        },
+        {
+          "slot": "t7",
+          "kind": "policy_drop_delta",
+          "scope": "shared",
+          "port": 8080,
+          "status": "zero",
+          "value": 0,
+          "start_us": -999646,
+          "end_us": 5945964,
+          "collected_us": 5945964
+        },
+        {
+          "slot": "t8",
+          "kind": "policy_drop_delta",
+          "scope": "other",
+          "port": 18082,
+          "status": "observed",
+          "value": 1,
+          "start_us": -999646,
+          "end_us": 5945964,
+          "collected_us": 5945964
+        }
+      ]
+    },
+    {
+      "episode_id": "e30658638804572484912170714133178636400",
+      "block_id": "b280108268155884488746373104887944208411",
+      "position": 4,
+      "execution": "completed",
+      "telemetry": [
+        {
+          "slot": "t1",
+          "kind": "request_status",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": 295,
+          "end_us": 15482,
+          "collected_us": 15482
+        },
+        {
+          "slot": "t2",
+          "kind": "dependency_result",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": true,
+          "start_us": 12872,
+          "end_us": 12872,
+          "collected_us": 4976570
+        },
+        {
+          "slot": "t3",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "running",
+          "start_us": -499300,
+          "end_us": -427949,
+          "collected_us": -427949
+        },
+        {
+          "slot": "t4",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "running",
+          "start_us": 4500886,
+          "end_us": 4570735,
+          "collected_us": 4570735
+        },
+        {
+          "slot": "t5",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": -499853,
+          "end_us": -491475,
+          "collected_us": -491475
+        },
+        {
+          "slot": "t6",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 200,
+          "start_us": 4500288,
+          "end_us": 4507634,
+          "collected_us": 4507634
+        },
+        {
+          "slot": "t7",
+          "kind": "policy_drop_delta",
+          "scope": "shared",
+          "port": 8080,
+          "status": "zero",
+          "value": 0,
+          "start_us": -999890,
+          "end_us": 5940113,
+          "collected_us": 5940113
+        },
+        {
+          "slot": "t8",
+          "kind": "policy_drop_delta",
+          "scope": "other",
+          "port": 18082,
+          "status": "zero",
+          "value": 0,
+          "start_us": -999890,
+          "end_us": 5940113,
+          "collected_us": 5940113
+        }
+      ]
+    },
+    {
+      "episode_id": "e252747462705554756519791021027079453022",
+      "block_id": "b280108268155884488746373104887944208411",
+      "position": 5,
+      "execution": "completed",
+      "telemetry": [
+        {
+          "slot": "t1",
+          "kind": "request_status",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": 502,
+          "start_us": 254,
+          "end_us": 33167,
+          "collected_us": 33167
+        },
+        {
+          "slot": "t2",
+          "kind": "dependency_result",
+          "scope": "target",
+          "port": null,
+          "status": "observed",
+          "value": false,
+          "start_us": 30453,
+          "end_us": 30453,
+          "collected_us": 4966387
+        },
+        {
+          "slot": "t3",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "exited",
+          "start_us": -499717,
+          "end_us": -426935,
+          "collected_us": -426935
+        },
+        {
+          "slot": "t4",
+          "kind": "backend_state",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": "exited",
+          "start_us": 4501015,
+          "end_us": 4575087,
+          "collected_us": 4575087
+        },
+        {
+          "slot": "t5",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 0,
+          "start_us": -498854,
+          "end_us": -497133,
+          "collected_us": -497133
+        },
+        {
+          "slot": "t6",
+          "kind": "backend_probe_status",
+          "scope": "service",
+          "port": null,
+          "status": "observed",
+          "value": 0,
+          "start_us": 4500362,
+          "end_us": 4502857,
+          "collected_us": 4502857
+        },
+        {
+          "slot": "t7",
+          "kind": "policy_drop_delta",
+          "scope": "shared",
+          "port": 8080,
+          "status": "zero",
+          "value": 0,
+          "start_us": -999711,
+          "end_us": 5963360,
+          "collected_us": 5963360
+        },
+        {
+          "slot": "t8",
+          "kind": "policy_drop_delta",
+          "scope": "other",
+          "port": 18082,
+          "status": "zero",
+          "value": 0,
+          "start_us": -999711,
+          "end_us": 5963360,
+          "collected_us": 5963360
+        }
+      ]
+    }
+  ]
+}

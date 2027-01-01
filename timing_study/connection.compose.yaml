@@ -1,0 +1,9 @@
+services:
+  upstream:
+    build:
+      context: .
+      dockerfile: timing_study/Dockerfile.connection-upstream
+  backend:
+    build:
+      context: .
+      dockerfile: timing_study/Dockerfile.connection-backend

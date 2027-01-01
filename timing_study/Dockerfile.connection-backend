@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PORT=8080
+COPY services/backend/app.py timing_study/connection_backend.py timing_study/matched_backend.py ./
+CMD ["python", "/app/connection_backend.py"]

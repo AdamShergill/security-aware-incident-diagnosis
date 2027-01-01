@@ -1,11 +1,12 @@
 # Offline paired evaluation of Milestone 1 captures
 
-Run from the project root.
+This historical comparison requires two local capture directories that are excluded from Git. The [saved output](PAIRED_RESULTS.json) is available for inspection. For a clean checkout, use the [matched evaluation](../../evaluation/README.md).
+
+With the original captures in place, run from the project root.
 
 ```bash
 python3 -m diagnosis.paired_evaluation
 python3 -m unittest discover -s tests -q
-python3 submission/milestone1/verify_submission.py
 ```
 
 The evaluator prints JSON. It defaults to the two preserved live captures. Explicit run-directory arguments let reviewers replay relocated copies. The regression tests require the preserved captures and explicitly skip when they are absent. This is a development replay using selected, successful captures. It supplies a check of the evaluation design and descriptive within-case differences.
@@ -50,4 +51,4 @@ Some measurements used for validity also support prediction. The labels come fro
 
 Both captures were valid under the retrospective checks and both recorded successful recovery. Dependencies change the operational score by 30 without changing correctness. Adding policy evidence changes all three correctness indicators by +1 on the security capture and by 0 on the operational capture. These are paired observations on the same two cases, with no significance or generalization claim. The JSON record includes per-arm timing, support and contradiction references, projected evidence, validity and cleanup fields, and paired differences. [Paired replay record](PAIRED_RESULTS.json)
 
-The next empirical step remains matched reset blocks with symmetric collection, an independent validation signal, a healthy-backend non-policy path failure, and a sham or irrelevant policy control. [Research roadmap](RESEARCH_ROADMAP.md)
+The [matched pilot](../../evaluation/README.md#matched-pilot) extended this comparison to four reset blocks with additional controls.

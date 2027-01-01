@@ -1,0 +1,114 @@
+{
+  "targets": {
+    "B": {
+      "eligible": 5,
+      "planned": 5,
+      "joint_correct": 5,
+      "status": "met"
+    },
+    "P": {
+      "eligible": 5,
+      "planned": 5,
+      "joint_correct": 5,
+      "status": "met"
+    },
+    "operational_false_security": {
+      "count": 0,
+      "eligible": 5,
+      "status": "met"
+    }
+  },
+  "pending": [],
+  "observations": [
+    {
+      "seed": 12041,
+      "condition": "B",
+      "episode": "e224520011237453276023928511428347021914",
+      "eligible": true,
+      "decision": "backend_unavailable",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12041,
+      "condition": "P",
+      "episode": "e77881742902667961677978171902296972588",
+      "eligible": true,
+      "decision": "network_policy_denial",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12042,
+      "condition": "P",
+      "episode": "e190826322468376559614203147036843774871",
+      "eligible": true,
+      "decision": "network_policy_denial",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12042,
+      "condition": "B",
+      "episode": "e252747462705554756519791021027079453022",
+      "eligible": true,
+      "decision": "backend_unavailable",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12043,
+      "condition": "P",
+      "episode": "e77034743472387997468086545291690463743",
+      "eligible": true,
+      "decision": "network_policy_denial",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12043,
+      "condition": "B",
+      "episode": "e329554948159302710795392111064563361121",
+      "eligible": true,
+      "decision": "backend_unavailable",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12044,
+      "condition": "B",
+      "episode": "e297103093541257986007443680214927112887",
+      "eligible": true,
+      "decision": "backend_unavailable",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12044,
+      "condition": "P",
+      "episode": "e244232473431906240963069029152819939695",
+      "eligible": true,
+      "decision": "network_policy_denial",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12045,
+      "condition": "P",
+      "episode": "e286401105879171075968178251219026942017",
+      "eligible": true,
+      "decision": "network_policy_denial",
+      "joint_correct": true,
+      "false_security": false
+    },
+    {
+      "seed": 12045,
+      "condition": "B",
+      "episode": "e16810666872235078888117680428093674319",
+      "eligible": true,
+      "decision": "backend_unavailable",
+      "joint_correct": true,
+      "false_security": false
+    }
+  ]
+}

@@ -26,3 +26,10 @@ build/
 # Generated experiment outputs
 results/*
 !results/.gitkeep
+
+# Keep local hand-ins and private experiment records out of commits.
+/submission/
+*.private.json
+*.private.jsonl
+/heldout-mp1/
+/connection-seed*/

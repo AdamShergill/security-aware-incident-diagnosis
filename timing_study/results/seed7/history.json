@@ -1,0 +1,261 @@
+[
+  {
+    "condition": "S",
+    "method": "operational_only",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "operational_dependencies",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "operational_dependencies_security",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "direct_health",
+    "decision": "abstain",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "security_plus_timing",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "security_timing_connection",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "guarded_connection",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "security_plus_timing",
+    "decision": "slow_backend_processing",
+    "after_response_ms": 1173.698,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "security_timing_connection",
+    "decision": "slow_backend_processing",
+    "after_response_ms": 1173.698,
+    "wrong": false
+  },
+  {
+    "condition": "S",
+    "method": "guarded_connection",
+    "decision": "slow_backend_processing",
+    "after_response_ms": 1173.698,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "operational_only",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "operational_dependencies",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "operational_dependencies_security",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "direct_health",
+    "decision": "abstain",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "security_plus_timing",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "security_timing_connection",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "guarded_connection",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "operational_dependencies_security",
+    "decision": "network_policy_denial",
+    "after_response_ms": 3946.962,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "security_plus_timing",
+    "decision": "network_policy_denial",
+    "after_response_ms": 3946.962,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "security_timing_connection",
+    "decision": "network_policy_denial",
+    "after_response_ms": 3946.962,
+    "wrong": false
+  },
+  {
+    "condition": "P",
+    "method": "guarded_connection",
+    "decision": "network_policy_denial",
+    "after_response_ms": 3946.962,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "operational_only",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "operational_dependencies",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "operational_dependencies_security",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "direct_health",
+    "decision": "abstain",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "security_plus_timing",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "security_timing_connection",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "guarded_connection",
+    "decision": "insufficient_evidence",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "security_timing_connection",
+    "decision": "non_policy_path_failure",
+    "after_response_ms": 1191.835,
+    "wrong": false
+  },
+  {
+    "condition": "T",
+    "method": "guarded_connection",
+    "decision": "non_policy_path_failure",
+    "after_response_ms": 1191.835,
+    "wrong": false
+  },
+  {
+    "condition": "H",
+    "method": "operational_only",
+    "decision": "no_fault",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "H",
+    "method": "operational_dependencies",
+    "decision": "no_fault",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "H",
+    "method": "operational_dependencies_security",
+    "decision": "no_fault",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "H",
+    "method": "direct_health",
+    "decision": "no_fault",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "H",
+    "method": "security_plus_timing",
+    "decision": "no_fault",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "H",
+    "method": "security_timing_connection",
+    "decision": "no_fault",
+    "after_response_ms": 0.0,
+    "wrong": false
+  },
+  {
+    "condition": "H",
+    "method": "guarded_connection",
+    "decision": "no_fault",
+    "after_response_ms": 0.0,
+    "wrong": false
+  }
+]

@@ -1,0 +1,5 @@
+FROM python:3.12-slim
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PORT=8080
+COPY services/upstream/app.py timing_study/connection_upstream.py ./
+CMD ["python", "/app/connection_upstream.py"]

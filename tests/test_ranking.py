@@ -8,11 +8,9 @@ import unittest
 from unittest.mock import patch
 
 from diagnosis.classification import classify
-from diagnosis.correlation import (CorrelationWindow, correlate_evidence, load_logs,
-                                   select_request, request_window)
-from diagnosis.dependencies import DependencyGraph, load_dependency_graph
+from diagnosis.correlation import CorrelationWindow, correlate_evidence
+from diagnosis.dependencies import DependencyGraph
 from diagnosis.engine import diagnose
-from diagnosis.evidence import load_evidence
 from diagnosis.models import Evidence
 from diagnosis.__main__ import main
 

@@ -1,0 +1,41 @@
+{
+  "schema_version": "r3a.episodes.v1",
+  "protocol": "matched-incident-v1",
+  "records": [
+    {
+      "episode_id": "e20002252596692279923891979779901151754",
+      "block_id": "b244478931558671096574591434759270049720",
+      "position": 1,
+      "execution": "not_attempted",
+      "telemetry": []
+    },
+    {
+      "episode_id": "e78904359645141146224110000161136927274",
+      "block_id": "b244478931558671096574591434759270049720",
+      "position": 2,
+      "execution": "preflight_failed",
+      "telemetry": []
+    },
+    {
+      "episode_id": "e52965748708459528213264304572848954462",
+      "block_id": "b244478931558671096574591434759270049720",
+      "position": 3,
+      "execution": "not_attempted",
+      "telemetry": []
+    },
+    {
+      "episode_id": "e36759544344020789749759660848698124547",
+      "block_id": "b244478931558671096574591434759270049720",
+      "position": 4,
+      "execution": "not_attempted",
+      "telemetry": []
+    },
+    {
+      "episode_id": "e15032272710394519405686606701305888476",
+      "block_id": "b244478931558671096574591434759270049720",
+      "position": 5,
+      "execution": "not_attempted",
+      "telemetry": []
+    }
+  ]
+}

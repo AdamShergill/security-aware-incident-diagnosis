@@ -4,7 +4,7 @@ from copy import deepcopy
 import json
 import subprocess
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 from diagnosis import pilot_runtime as runtime
 

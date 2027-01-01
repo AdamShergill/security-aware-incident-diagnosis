@@ -1,0 +1,121 @@
+{
+  "slots": [
+    {
+      "slot": "t1",
+      "kind": "request_status",
+      "scope": "target",
+      "port": null,
+      "status": "observed",
+      "value": 200,
+      "start_us": 186,
+      "end_us": 17032,
+      "collected_us": 17032
+    },
+    {
+      "slot": "t2",
+      "kind": "dependency_result",
+      "scope": "target",
+      "port": null,
+      "status": "observed",
+      "value": true,
+      "start_us": 14641,
+      "end_us": 14641,
+      "collected_us": 4972173
+    },
+    {
+      "slot": "t3",
+      "kind": "backend_state",
+      "scope": "service",
+      "port": null,
+      "status": "observed",
+      "value": "running",
+      "start_us": -499851,
+      "end_us": -434242,
+      "collected_us": -434242
+    },
+    {
+      "slot": "t4",
+      "kind": "backend_state",
+      "scope": "service",
+      "port": null,
+      "status": "observed",
+      "value": "running",
+      "start_us": 4500620,
+      "end_us": 4567943,
+      "collected_us": 4567943
+    },
+    {
+      "slot": "t5",
+      "kind": "backend_probe_status",
+      "scope": "service",
+      "port": null,
+      "status": "observed",
+      "value": 200,
+      "start_us": -499193,
+      "end_us": -492218,
+      "collected_us": -492218
+    },
+    {
+      "slot": "t6",
+      "kind": "backend_probe_status",
+      "scope": "service",
+      "port": null,
+      "status": "observed",
+      "value": 200,
+      "start_us": 4500173,
+      "end_us": 4507441,
+      "collected_us": 4507441
+    },
+    {
+      "slot": "t7",
+      "kind": "policy_drop_delta",
+      "scope": "shared",
+      "port": 8080,
+      "status": "zero",
+      "value": 0,
+      "start_us": -999611,
+      "end_us": 5995431,
+      "collected_us": 5995431
+    },
+    {
+      "slot": "t8",
+      "kind": "policy_drop_delta",
+      "scope": "other",
+      "port": 18082,
+      "status": "zero",
+      "value": 0,
+      "start_us": -999611,
+      "end_us": 5995431,
+      "collected_us": 5995431
+    }
+  ],
+  "events": [
+    {
+      "name": "dependency_request_started",
+      "event_us": 5360,
+      "received_us": 197545
+    },
+    {
+      "name": "dependency_request_succeeded",
+      "event_us": 14641,
+      "received_us": 197545
+    },
+    {
+      "name": "request_received",
+      "event_us": 11558,
+      "received_us": 271043
+    },
+    {
+      "name": "response_ready",
+      "event_us": 12356,
+      "received_us": 271043
+    },
+    {
+      "name": "matched_syn",
+      "event_us": 8591,
+      "received_us": 271043,
+      "arrival_received_us": 271043,
+      "tuple_received_us": 197545
+    }
+  ]
+}

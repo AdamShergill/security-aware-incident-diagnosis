@@ -1,10 +1,10 @@
 # Research gap analysis
 
-Assessment dated November 10, 2026. Scope covers the completed COMP 8800 Milestone 1 repository and a targeted review of primary sources. Publication suitability is a research hypothesis.
+Assessment dated November 10, 2026. Scope covers the completed COMP 8800 Milestone 1 repository and a targeted review of primary sources. This assessment predates the [matched evaluation](../../evaluation/README.md). See the [roadmap](RESEARCH_ROADMAP.md) for the questions that remain open.
 
 ## What Milestone 1 establishes
 
-The prototype is a reproducible testbed for two causes with the same visible upstream HTTP 502. In the operational run, the backend stopped and its health probe failed. In the security run, the backend remained healthy and a scoped firewall DROP counter increased. Both runs recovered. A read-only audit reproduced strict correlation, ranked output, evidence references, and the expected-answer perturbation check on both captures. The milestone archive checksum matched. Ordinary discovery produced 132 passes and two opt-in live tests skipped. The review performed no new live injection. [Live audit](../../submission/milestone1/live-audit.json) · [QA report](../../submission/milestone1/QA_REPORT.md)
+The prototype is a reproducible testbed for two causes with the same visible upstream HTTP 502. In the operational run, the backend stopped and its health probe failed. In the security run, the backend remained healthy and a scoped firewall DROP counter increased. Both runs recovered. A read-only audit reproduced strict correlation, ranked output, evidence references, and the expected-answer perturbation check on both captures. The milestone archive checksum matched. Ordinary discovery produced 132 passes and two opt-in live tests skipped. The review performed no new live injection.
 
 | Preserved run | Top cause | Heuristic points | Confirmed / excluded / legacy |
 |---|---|---:|---|

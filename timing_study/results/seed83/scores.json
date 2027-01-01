@@ -1,0 +1,632 @@
+{
+  "scheduled": 4,
+  "valid": 4,
+  "summary": [
+    {
+      "method": "operational_only",
+      "cutoff": "failure",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 0
+    },
+    {
+      "method": "operational_only",
+      "cutoff": "later",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 2
+    },
+    {
+      "method": "operational_dependencies",
+      "cutoff": "failure",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 0
+    },
+    {
+      "method": "operational_dependencies",
+      "cutoff": "later",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 2
+    },
+    {
+      "method": "operational_dependencies_security",
+      "cutoff": "failure",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 0
+    },
+    {
+      "method": "operational_dependencies_security",
+      "cutoff": "later",
+      "eligible": 4,
+      "correct": 2,
+      "issued": 2,
+      "timing_complete": 2
+    },
+    {
+      "method": "direct_health",
+      "cutoff": "failure",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 0
+    },
+    {
+      "method": "direct_health",
+      "cutoff": "later",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 2
+    },
+    {
+      "method": "security_plus_timing",
+      "cutoff": "failure",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 0
+    },
+    {
+      "method": "security_plus_timing",
+      "cutoff": "later",
+      "eligible": 4,
+      "correct": 3,
+      "issued": 3,
+      "timing_complete": 2
+    },
+    {
+      "method": "security_timing_connection",
+      "cutoff": "failure",
+      "eligible": 4,
+      "correct": 1,
+      "issued": 1,
+      "timing_complete": 0
+    },
+    {
+      "method": "security_timing_connection",
+      "cutoff": "later",
+      "eligible": 4,
+      "correct": 4,
+      "issued": 4,
+      "timing_complete": 2
+    }
+  ],
+  "scores": [
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "operational_only",
+      "cutoff": "failure",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "operational_only",
+      "cutoff": "later",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "operational_dependencies",
+      "cutoff": "failure",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "operational_dependencies",
+      "cutoff": "later",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "operational_dependencies_security",
+      "cutoff": "failure",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "operational_dependencies_security",
+      "cutoff": "later",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "direct_health",
+      "cutoff": "failure",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "direct_health",
+      "cutoff": "later",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "security_plus_timing",
+      "cutoff": "failure",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "security_plus_timing",
+      "cutoff": "later",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "security_timing_connection",
+      "cutoff": "failure",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 1,
+      "condition": "H",
+      "method": "security_timing_connection",
+      "cutoff": "later",
+      "decision": "no_fault",
+      "issued": true,
+      "correct": true,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": 0.0
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "operational_only",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "operational_only",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "operational_dependencies",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "operational_dependencies",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "operational_dependencies_security",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "operational_dependencies_security",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "direct_health",
+      "cutoff": "failure",
+      "decision": "abstain",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "direct_health",
+      "cutoff": "later",
+      "decision": "abstain",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "security_plus_timing",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "security_plus_timing",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "security_timing_connection",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 2,
+      "condition": "T",
+      "method": "security_timing_connection",
+      "cutoff": "later",
+      "decision": "non_policy_path_failure",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 1192.484
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "operational_only",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "operational_only",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "operational_dependencies",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "operational_dependencies",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "operational_dependencies_security",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "operational_dependencies_security",
+      "cutoff": "later",
+      "decision": "network_policy_denial",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 3925.097
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "direct_health",
+      "cutoff": "failure",
+      "decision": "abstain",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "direct_health",
+      "cutoff": "later",
+      "decision": "abstain",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "security_plus_timing",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "security_plus_timing",
+      "cutoff": "later",
+      "decision": "network_policy_denial",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 3925.097
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "security_timing_connection",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 3,
+      "condition": "P",
+      "method": "security_timing_connection",
+      "cutoff": "later",
+      "decision": "network_policy_denial",
+      "issued": true,
+      "correct": true,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": 3925.097
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "operational_only",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "operational_only",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "operational_dependencies",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "operational_dependencies",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "operational_dependencies_security",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "operational_dependencies_security",
+      "cutoff": "later",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "direct_health",
+      "cutoff": "failure",
+      "decision": "abstain",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "direct_health",
+      "cutoff": "later",
+      "decision": "abstain",
+      "issued": false,
+      "correct": false,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "security_plus_timing",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "security_plus_timing",
+      "cutoff": "later",
+      "decision": "slow_backend_processing",
+      "issued": true,
+      "correct": true,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": 1035.635
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "security_timing_connection",
+      "cutoff": "failure",
+      "decision": "insufficient_evidence",
+      "issued": false,
+      "correct": false,
+      "timing_complete": false,
+      "first_correct_after_failure_ms": null
+    },
+    {
+      "position": 4,
+      "condition": "S",
+      "method": "security_timing_connection",
+      "cutoff": "later",
+      "decision": "slow_backend_processing",
+      "issued": true,
+      "correct": true,
+      "timing_complete": true,
+      "first_correct_after_failure_ms": 1035.635
+    }
+  ]
+}

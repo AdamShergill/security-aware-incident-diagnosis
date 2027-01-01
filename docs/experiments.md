@@ -206,7 +206,9 @@ COMP8800_LIVE=1 python3 -m unittest discover -s tests -p test_live_experiments.p
 Without that environment flag, the two live tests are skipped. Once enabled,
 missing prerequisites fail the test; they are not silently skipped.
 
-## Validation recorded in this implementation session
+## Original two-service runs
+
+The paths below identify local captures from November 2026. The repository includes the [paired results](research/PAIRED_RESULTS.json). For a replay from a clean checkout, use the [matched evaluation](../evaluation/README.md).
 
 The safe suite has **132 passing tests plus 2 opt-in live tests skipped**. The
 explicit live operational test also passed, with fresh artifacts in:
@@ -230,12 +232,6 @@ remained healthy (200), the exact rule removal was recorded, and all recovery
 checks returned 200. The captured rule targeted only the upstream namespace and
 backend TCP/8080 destination. Both completed runs replay deterministically,
 including contributions and evidence references.
-
-A new privileged run during final QA is unavailable because the current session
-has no cached noninteractive sudo credentials. This does not invalidate the
-completed security capture; it distinguishes verified historical execution and
-strict replay from a newly executed privileged integration test. See
-`submission/milestone1/QA_REPORT.md` for the final validation scope.
 
 Additional limitations: this is a fixed two-service, single-host laboratory;
 readiness requests create additional log events that must remain outside the fault

@@ -1,0 +1,111 @@
+{
+  "slots": [
+    {
+      "slot": "t1",
+      "kind": "request_status",
+      "scope": "target",
+      "port": null,
+      "status": "observed",
+      "value": 502,
+      "start_us": 126,
+      "end_us": 2013116,
+      "collected_us": 2013116
+    },
+    {
+      "slot": "t2",
+      "kind": "dependency_result",
+      "scope": "target",
+      "port": null,
+      "status": "observed",
+      "value": false,
+      "start_us": 2010535,
+      "end_us": 2010535,
+      "collected_us": 4974876
+    },
+    {
+      "slot": "t3",
+      "kind": "backend_state",
+      "scope": "service",
+      "port": null,
+      "status": "observed",
+      "value": "running",
+      "start_us": -499842,
+      "end_us": -437049,
+      "collected_us": -437049
+    },
+    {
+      "slot": "t4",
+      "kind": "backend_state",
+      "scope": "service",
+      "port": null,
+      "status": "observed",
+      "value": "running",
+      "start_us": 4500238,
+      "end_us": 4577596,
+      "collected_us": 4577596
+    },
+    {
+      "slot": "t5",
+      "kind": "backend_probe_status",
+      "scope": "service",
+      "port": null,
+      "status": "observed",
+      "value": 200,
+      "start_us": -498653,
+      "end_us": -490784,
+      "collected_us": -490784
+    },
+    {
+      "slot": "t6",
+      "kind": "backend_probe_status",
+      "scope": "service",
+      "port": null,
+      "status": "observed",
+      "value": 200,
+      "start_us": 4502719,
+      "end_us": 4510484,
+      "collected_us": 4510484
+    },
+    {
+      "slot": "t7",
+      "kind": "policy_drop_delta",
+      "scope": "shared",
+      "port": 8080,
+      "status": "zero",
+      "value": 0,
+      "start_us": -999771,
+      "end_us": 5957913,
+      "collected_us": 5957913
+    },
+    {
+      "slot": "t8",
+      "kind": "policy_drop_delta",
+      "scope": "other",
+      "port": 18082,
+      "status": "zero",
+      "value": 0,
+      "start_us": -999771,
+      "end_us": 5957913,
+      "collected_us": 5957913
+    }
+  ],
+  "events": [
+    {
+      "name": "dependency_request_started",
+      "event_us": 4979,
+      "received_us": 264005
+    },
+    {
+      "name": "dependency_request_failed",
+      "event_us": 2010535,
+      "received_us": 2161597
+    },
+    {
+      "name": "matched_syn",
+      "event_us": 3008395,
+      "received_us": 3172563,
+      "arrival_received_us": 3172563,
+      "tuple_received_us": 2161597
+    }
+  ]
+}

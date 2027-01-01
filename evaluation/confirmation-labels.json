@@ -1,0 +1,227 @@
+{
+  "e51235016790125041367978869874650800974": {
+    "condition": "T",
+    "cause": "non_policy_path_failure",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e91590031969932635773214782469890169473": {
+    "condition": "H",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e224520011237453276023928511428347021914": {
+    "condition": "B",
+    "cause": "backend_unavailable",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e77881742902667961677978171902296972588": {
+    "condition": "P",
+    "cause": "network_policy_denial",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e330575417965937465134308221888417424124": {
+    "condition": "I",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e190826322468376559614203147036843774871": {
+    "condition": "P",
+    "cause": "network_policy_denial",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e111465176742498345801536676540684815293": {
+    "condition": "T",
+    "cause": "non_policy_path_failure",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e110389953734708136226512955183079466343": {
+    "condition": "I",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e30658638804572484912170714133178636400": {
+    "condition": "H",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e252747462705554756519791021027079453022": {
+    "condition": "B",
+    "cause": "backend_unavailable",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e107259031099023249481138286740396165090": {
+    "condition": "H",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e200269158424288501850184040946651916262": {
+    "condition": "T",
+    "cause": "non_policy_path_failure",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e324587931691965482439386269634776433501": {
+    "condition": "I",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e77034743472387997468086545291690463743": {
+    "condition": "P",
+    "cause": "network_policy_denial",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e329554948159302710795392111064563361121": {
+    "condition": "B",
+    "cause": "backend_unavailable",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e54149910705391221409794776011667550322": {
+    "condition": "I",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e297103093541257986007443680214927112887": {
+    "condition": "B",
+    "cause": "backend_unavailable",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e189121673651205854425832131259445391593": {
+    "condition": "H",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e244232473431906240963069029152819939695": {
+    "condition": "P",
+    "cause": "network_policy_denial",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e210390536925537268045443156923971232074": {
+    "condition": "T",
+    "cause": "non_policy_path_failure",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e161145881394311688037796799474158789469": {
+    "condition": "T",
+    "cause": "non_policy_path_failure",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e238057780606007135372432683754360398058": {
+    "condition": "I",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e286401105879171075968178251219026942017": {
+    "condition": "P",
+    "cause": "network_policy_denial",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e16810666872235078888117680428093674319": {
+    "condition": "B",
+    "cause": "backend_unavailable",
+    "validity": "valid",
+    "impact": "http_502",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  },
+  "e50774146303514663360928979594746456441": {
+    "condition": "H",
+    "cause": "no_fault",
+    "validity": "valid",
+    "impact": "healthy",
+    "recovery": "passed",
+    "cleanup": "passed",
+    "reset": "passed"
+  }
+}
