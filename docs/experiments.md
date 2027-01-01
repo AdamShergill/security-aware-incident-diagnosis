@@ -206,6 +206,12 @@ COMP8800_LIVE=1 python3 -m unittest discover -s tests -p test_live_experiments.p
 Without that environment flag, the two live tests are skipped. Once enabled,
 missing prerequisites fail the test; they are not silently skipped.
 
+## Integration checks in CI
+
+Pull requests run the offline checks only. Pushes to `main` and manual runs on `main` also run both live tests on a fresh Ubuntu runner after replay succeeds. The tests use the two Compose services on that runner. Each test checks recovery before the final workflow step removes the services. Raw captures stay on the disposable runner.
+
+A successful CI run checks the two original faults on the runner. It does not repeat the matched pilot, the held-out blocks or the timing study.
+
 ## Original two-service runs
 
 The paths below identify local captures from November 2026. The repository includes the [paired results](research/PAIRED_RESULTS.json). For a replay from a clean checkout, use the [matched evaluation](../evaluation/README.md).

@@ -1,8 +1,7 @@
 """Synthetic contradiction check using an archived seed-83 slow-backend case."""
 import json
 from pathlib import Path
-from timing_study.matched import predictions
-from timing_study.connection import guarded_decision
+from timing_study.replay import guarded_decision, predictions
 
 root = Path(__file__).resolve().parent / "results/seed83"
 ledger = json.loads((root / "ledger.json").read_text())

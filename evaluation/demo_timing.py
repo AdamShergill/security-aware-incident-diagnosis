@@ -1,7 +1,7 @@
 """Replay the seed-2 transport episode at both study cutoffs and show the first decision."""
 import json
 from pathlib import Path
-from timing_study.matched import predictions
+from timing_study.replay import predictions
 from timing_study.decision_history import history
 
 root = Path(__file__).resolve().parent.parent / "timing_study/results/seed2"

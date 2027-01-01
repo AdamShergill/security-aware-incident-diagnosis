@@ -155,6 +155,19 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(manifest["status"], "failed")
         self.assertTrue(manifest["cleanup_errors"])
 
+    def test_manifest_keeps_original_failure_and_both_recovery_errors(self):
+        self.firewall.inject.side_effect = RuntimeError("application failed")
+        self.firewall.cleanup.side_effect = RuntimeError("cleanup failed")
+        exp.ready.side_effect = [self.recovery, RuntimeError("still unhealthy")]
+        with self.assertRaises(RuntimeError):
+            exp._run("security", self.output, False)
+        manifest = self.manifest(next(self.output.iterdir()))
+        self.assertIn("application failed", manifest["error"])
+        self.assertFalse(manifest["recovery_verified"])
+        self.assertEqual(len(manifest["cleanup_errors"]), 2)
+        self.assertIn("cleanup failed", manifest["cleanup_errors"][0])
+        self.assertIn("still unhealthy", manifest["cleanup_errors"][1])
+
     def test_interrupt_runs_cleanup(self):
         with patch.object(exp, "http_request", side_effect=KeyboardInterrupt()):
             with self.assertRaises(RuntimeError):

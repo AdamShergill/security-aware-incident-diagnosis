@@ -2,17 +2,17 @@
 import argparse
 import json
 from pathlib import Path
-from timing_study.connection import guarded_decision
-from timing_study.matched import predictions
-from timing_study.score_cutoffs import ABSTAIN, CAUSE, evidence_times
+from timing_study.replay import guarded_decision, predictions
+from timing_study.score_cutoffs import ABSTAIN, CAUSE, evidence_times, require_complete_trial
 
 
 def history(root):
     ledger = json.loads((root / "ledger.json").read_text())
     rows = []
     for index, attempt in enumerate(ledger["attempts"], 1):
-        if not attempt.get("valid") or "later" not in attempt:
+        if not attempt.get("valid"):
             continue
+        require_complete_trial(attempt)
         data = json.loads((root / str(index) / "measurements.json").read_text())
         slots, events = data["slots"], data["events"]
         start = attempt["failure_us"]

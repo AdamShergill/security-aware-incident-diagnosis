@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from timing_study.matched import predictions
+from timing_study.replay import predictions
 
 CAUSE = {
     "H": "no_fault",
@@ -24,12 +24,27 @@ def evidence_times(slots, events, start, end):
     return sorted(t for t in times if start <= t <= end)
 
 
+def require_complete_trial(row):
+    """A validated intervention alone does not establish a clean trial."""
+    case = f"Condition {row['condition']}"
+    if row.get("execution") != "collected" or row.get("valid") is not True or "error" in row:
+        raise ValueError(f"{case}: invalid trial")
+    if row.get("collector_errors") != []:
+        raise ValueError(f"{case}: collector errors or missing collector status")
+    for step in ("cleanup", "recovery", "reset"):
+        if row.get(step) != "passed":
+            raise ValueError(f"{case}: {step} failed or unverified")
+    if "at_failure" not in row or "later" not in row:
+        raise ValueError(f"{case}: missing cutoff predictions")
+
+
 def summarize(path):
     ledger = json.loads((path / "ledger.json").read_text())
     scores = []
     for i, row in enumerate(ledger["attempts"], 1):
-        if not row.get("valid") or "later" not in row:
+        if not row.get("valid"):
             continue
+        require_complete_trial(row)
         data = json.loads((path / str(i) / "measurements.json").read_text())
         start = row["failure_us"]
         end = start + ledger["later_us"]

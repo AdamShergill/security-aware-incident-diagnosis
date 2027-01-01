@@ -1,6 +1,6 @@
 import unittest
 
-from timing_study.matched import predictions
+from timing_study.replay import guarded_decision, predictions
 from timing_study.score_cutoffs import evidence_times
 
 
@@ -47,3 +47,36 @@ class CutoffTests(unittest.TestCase):
         self.assertEqual(times, [2_000_000, 3_100_000])
         times = evidence_times(self.slots, self.events, 2_000_000, 4_000_000)
         self.assertEqual(times, [2_000_000, 3_200_000, 4_000_000])
+
+    def test_other_request_cannot_supply_the_failure(self):
+        self.slots[0]["scope"] = "other"
+        self.events.append(dict(name="matched_syn", event_us=3_000_000, received_us=3_100_000))
+        choices = predictions(self.slots, self.events, 4_000_000, connection=True)["decisions"]
+        for method in ("security_plus_timing", "security_timing_connection"):
+            with self.subTest(method=method):
+                self.assertEqual(choices[method], "insufficient_evidence")
+
+    def test_failure_outside_benchmark_window_is_ineligible(self):
+        self.slots[0]["start_us"] = -1
+        self.assertEqual(self.choice(4_000_000), "insufficient_evidence")
+
+    def test_unrelated_failure_cannot_hide_a_target_failure(self):
+        self.slots.append(dict(self.slots[0], slot="t2", scope="other"))
+        events = [dict(name="matched_syn", event_us=3_000_000, received_us=3_100_000)]
+        view = predictions(self.slots, events, 4_000_000, connection=True)
+        self.assertEqual(view["decisions"]["security_timing_connection"], "non_policy_path_failure")
+
+    def test_guard_uses_only_received_evidence_for_the_target(self):
+        events = [
+            dict(name="matched_syn", event_us=3_000_000, received_us=3_100_000),
+            dict(name="request_received", event_us=1_000, received_us=3_200_000),
+        ]
+        for cutoff, expected in [(3_199_999, "non_policy_path_failure"),
+                                 (3_200_000, "insufficient_evidence")]:
+            with self.subTest(cutoff=cutoff):
+                view = predictions(self.slots, events, cutoff, connection=True)
+                self.assertEqual(guarded_decision(view, self.slots, events, cutoff), expected)
+
+    def test_conflicting_target_statuses_do_not_support_timing(self):
+        self.slots.append(dict(self.slots[0], slot="t2", value=200))
+        self.assertNotEqual(self.choice(4_000_000), "slow_backend_processing")

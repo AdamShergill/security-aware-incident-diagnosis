@@ -6,7 +6,16 @@ I built a two-service Docker Compose testbed for my BCIT applied computing major
 
 ## Replay a failed request
 
-From the repository root on Linux with Python 3.12, run the following command. Replay uses the standard library and saved measurements. It needs no containers, network access or root privileges.
+Use Linux with Git and Python 3.12. The replay uses the standard library and saved measurements. Once you have the repository, it runs offline without Docker or elevated privileges.
+
+If you are starting from a fresh terminal, clone the repository first.
+
+```bash
+git clone https://github.com/AdamShergill/security-aware-incident-diagnosis.git
+cd security-aware-incident-diagnosis
+```
+
+From the repository root, replay the five requests in the first pilot block.
 
 ```bash
 python3 -m diagnosis.pilot_comparison evaluation/evidence/block-seed-17.json
@@ -37,7 +46,9 @@ I then froze the ranker and ran five fresh blocks of five cases each.
 | Healthy request | No fault | 5/5 |
 | Healthy request during a denial on another port | No fault | 5/5 |
 
-All five delays remained unresolved. The timing study used a separate experimental rule and a different set of faults. Its results are reported [separately](evaluation/README.md).
+All five delays remained unresolved. A [simpler rule tested afterward](evaluation/README.md#would-a-simpler-rule-work) matched every decision using only caller status, backend probes and a firewall counter. These runs show where the counter helped, but leave open whether weighted ranking adds value.
+
+The timing study used a separate experimental rule and a different set of faults. Its results are reported [separately](evaluation/README.md).
 
 ## How replay works
 
@@ -59,14 +70,14 @@ The [replay code](diagnosis/benchmark_replay.py) evaluates each evidence configu
 ## Verify the results
 
 ```bash
-python3 -m evaluation.verify_results
-python3 -m evaluation.verify_replay
-python3 -m unittest discover -s tests -q
+bash scripts/verify_offline.sh
 ```
 
-The first command prints the study totals. The second checks archived pilot predictions. A clean checkout skips two live tests and eight tests that require earlier local captures.
+This runs the test suite, checks the archived predictions and prints the study totals, baseline comparisons and counter sensitivity results. A clean checkout skips two live tests and eight tests that need private captures. The script disables live fault injection even if `COMP8800_LIVE` is set in your shell.
 
-See the [evaluation notes](evaluation/README.md) for the case selection and timing measurements. The [live experiment guide](docs/experiments.md) covers the original two Docker faults and cleanup.
+For a shorter check, run `python3 -m evaluation.verify_results`. The final table should show five backend stops, five policy denials, five unresolved delays and ten healthy requests. The last line should read `Backend stops attributed to policy: 0/5`.
+
+See the [evaluation notes](evaluation/README.md) for case selection and scoring. The [live experiment guide](docs/experiments.md) covers the original two Docker faults and cleanup.
 
 ## Limitations
 

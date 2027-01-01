@@ -13,11 +13,10 @@ class ConnectionTests(unittest.TestCase):
         self.assertEqual(join_flow("id",samples,0,0),[])
 
     def test_only_late_matched_arrival_resolves_abstention(self):
-        slots=[dict(kind="request_status",value=502,end_us=2000000,collected_us=2000000)]
         events=[dict(name="matched_syn",event_us=3000000,received_us=3200000)]
         def decide(t):
             state={"decisions":{"security_plus_timing":"insufficient_evidence"}}
-            return extend(state,slots,events,t)["decisions"]["security_timing_connection"]
+            return extend(state, 2_000_000, events, t)["decisions"]["security_timing_connection"]
         self.assertEqual(decide(3199999),"insufficient_evidence")
         self.assertEqual(decide(3200000),"non_policy_path_failure")
         events.append(dict(name="matched_syn",event_us=10000,received_us=20000))

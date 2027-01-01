@@ -26,6 +26,39 @@ The acceptance criteria covered two faults. At least four of five cases for each
 
 The [acceptance record](confirmation-results.json) contains the ten primary cases. [The verifier](verify_results.py) checks all 25. Changing a frozen source file will fail the historical check. Use the original revision to reproduce these results before evaluating a new ranker.
 
+## Would a simpler rule work?
+
+Run `python3 -m evaluation.baselines` to replay the comparisons below. I added the last two rules after examining the results. The 25 cases were held out for the original ranker. They are development data for these new rules.
+
+| Method | Pilot faults correct | Held-out faults correct | Held-out controls correct | Held-out abstentions |
+| --- | ---: | ---: | ---: | ---: |
+| Caller status and backend probes | 4/12 | 5/15 | 10/10 | 10 |
+| Operational scoring | 4/12 | 5/15 | 10/10 | 10 |
+| Operational scoring with dependency rules | 4/12 | 5/15 | 10/10 | 10 |
+| Frozen ranker with policy counters | 8/12 | 10/15 | 10/10 | 5 |
+| Health checks and a drop counter | 8/12 | 10/15 | 10/10 | 5 |
+| Same rule with elimination | 12/12 | 15/15 | 10/10 | 0 |
+
+The simple rule uses the [direct health checks](../diagnosis/pilot_comparison.py). When a 502 coincides with healthy backend probes, it checks for a positive drop count on the backend port. If the counter does not establish a denial, it abstains. This matched every first choice and abstention from the full ranker across all 45 cases. The experiment shows the value of the counter here. It leaves the benefit of weighted ranking unresolved.
+
+The elimination rule makes one extra assumption. Given a 502, a healthy backend and an observed zero drop count, it chooses a non-policy path failure. That guess works because the original fault set leaves only one possibility. On the three slow-backend trials in the separate timing study, it blamed the network all three times at the four-second cutoff. The conservative rule abstained on all three. Neither rule treats a missing counter as zero.
+
+## What the comparison controls
+
+The [ranker](../diagnosis/paired_evaluation.py) can name an unavailable service or a policy denial. The original candidate list has no non-policy path failure. The policy rule requires enforcement evidence, which the two operational configurations cannot see. Their misses on denials and the frozen ranker's misses on delays follow from the rules. The comparison measures what changes when this implementation receives a counter. It cannot establish that other operational methods would fail.
+
+The [audit tests](../tests/test_methodology.py) change case IDs, block IDs, positions, slot names and observation order on copies of all 45 cases. The ranker receives identical evidence after those changes. Removing both counters reproduces the dependency baseline. The evaluator reads labels separately. These checks cover direct leakage through the replay inputs. The validation procedure still selects cases with the intended HTTP response, and both validation and diagnosis observe backend health. The timing observer and validator also see the same underlying connection event.
+
+There are four pilot blocks and five held-out blocks on one host. The cases have distinct IDs and measurement records, but they share services, collection code and fault definitions. The seeds vary order. They do not sample new deployments. Counts here describe repeatability on this workload. A future comparison should freeze the simple rules first, keep whole blocks together and reserve unseen fault types and topologies for testing.
+
+## Reading the run records
+
+The [original experiment runner](../diagnosis/experiments.py) checks one fault and its recovery. Its pass condition includes agreement with the expected diagnosis. The [matched pilot](../diagnosis/benchmark_pilot.py) keeps the whole schedule, including missed diagnoses and attempts that never started. A completed block can contain a failed capture. Check each case before counting it.
+
+The [pilot runtime](../diagnosis/pilot_runtime.py) checks that it still owns the resources before removing them. If an operation times out and its effect is unknown, the runtime leaves the project in place for inspection. A failed cleanup stops the block.
+
+For timing trials, `valid` describes the intervention and observed response. Both the score report and decision history also require the two cutoff predictions, an empty collector error list and recorded success for cleanup, recovery and reset. An incomplete trial marked valid stops the report so that its missing evidence is visible.
+
 ## Can a drop be tied to one request?
 
 The unrelated denial in the healthy control uses port 18082. The backend uses port 8080. A drop on the other port is easy to exclude. A counter shared by several requests to port 8080 gives no indication of which request lost a packet.

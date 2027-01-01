@@ -123,6 +123,25 @@ class PilotIsolationTests(unittest.TestCase):
                 self.instance.reset()
         compose.assert_called_once_with("ps", "-a", "-q")
 
+    def test_interrupted_start_blocks_teardown(self):
+        with patch.object(self.instance, "check_ports"), \
+             patch.object(self.instance, "project_networks", return_value=set()), \
+             patch.object(self.instance, "compose", side_effect=["", KeyboardInterrupt()]) as compose:
+            with self.assertRaises(KeyboardInterrupt):
+                self.instance.prepare(build=False)
+            with self.assertRaisesRegex(runtime.SafetyError, "uncertain"):
+                self.instance.reset()
+            self.assertTrue(self.instance.started)
+            self.assertEqual(compose.call_count, 2)
+
+    def test_remaining_network_keeps_project_registered(self):
+        self.instance.started = True
+        with patch.object(self.instance, "compose", return_value=""), \
+             patch.object(self.instance, "project_networks", side_effect=[set(), {"remaining"}]):
+            with self.assertRaisesRegex(runtime.SafetyError, "remain"):
+                self.instance.reset()
+            self.assertTrue(self.instance.started)
+
     def test_only_recorded_project_resources_are_torn_down(self):
         self.instance.started = True
         self.instance.upstream, self.instance.backend = "a" * 64, "b" * 64

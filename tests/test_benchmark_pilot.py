@@ -148,6 +148,24 @@ class BlockTests(unittest.TestCase):
         self.assertEqual(row["telemetry"], pilot.missing_slots())
         self.assertEqual(self.runtime.reset.call_count, 5)
 
+    def test_reset_failure_preserves_unattempted_cases(self):
+        self.runtime.reset.side_effect = live.SafetyError("resources remain")
+        self.assertFalse(self.run_mock())
+        self.runtime.prepare.assert_called_once()
+        attempts = self.records("attempts.private.json")
+        self.assertEqual(attempts[0]["reset"], "failed")
+        self.assertIn("Reset: resources remain", attempts[0]["errors"])
+        self.assertEqual([r["execution"] for r in self.records("episodes.json")],
+                         ["completed"] + ["not_attempted"] * 4)
+
+    def test_failed_preparation_attempts_reset_without_injection(self):
+        self.runtime.prepare.side_effect = live.SafetyError("identity mismatch")
+        self.assertFalse(self.run_mock())
+        self.runtime.apply.assert_not_called()
+        self.runtime.cleanup.assert_not_called()
+        self.runtime.reset.assert_called_once()
+        self.assertEqual(self.records("episodes.json")[0]["execution"], "preflight_failed")
+
     def test_preflight_failure_retains_ledger_without_mutation(self):
         self.runtime.preflight.side_effect = RuntimeError("privilege unavailable")
         self.assertFalse(self.run_mock())
@@ -404,3 +422,25 @@ class TimingSafetyTests(unittest.TestCase):
         capture = simulated_capture("P")
         capture["samples"]["policy_before"]["end_us"] = 100
         self.assertEqual(pilot.telemetry(capture)[6]["status"], "invalid")
+
+
+class CaptureTests(unittest.TestCase):
+    def test_observation_failures_remain_distinguishable(self):
+        runtime = Mock(spec=live.Runtime)
+        runtime.request.side_effect = live.SafetyError("scope changed")
+        runtime.backend_probe.side_effect = ValueError("malformed response")
+        runtime.logs.side_effect = TimeoutError("logs unavailable")
+        runtime.ingress.return_value = None
+
+        # Dispatch together so this tests classification, independent of host timing.
+        with patch.object(pilot, "OFFSETS", dict.fromkeys(pilot.OFFSETS, -4)), \
+             patch.object(pilot, "SLOT_TOLERANCE_US", 5_000_000):
+            capture = pilot.capture(runtime)
+
+        self.assertTrue(capture["unsafe"])
+        samples = capture["samples"]
+        self.assertEqual(samples["request"]["status"], "unsafe")
+        self.assertEqual(samples["health_after"]["status"], "invalid")
+        self.assertEqual(samples["logs"]["status"], "missing")
+        self.assertEqual(samples["ingress"]["status"], "missing")
+        self.assertEqual(samples["state_before"]["status"], "observed")

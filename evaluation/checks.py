@@ -2,6 +2,7 @@
 
 from diagnosis.benchmark_contracts import require
 from diagnosis.benchmark_pilot import CAUSES, SLOTS, plan
+from timing_study.score_cutoffs import require_complete_trial
 
 # Original collection orders, kept independent of the replay ledger.
 TIMING_ORDERS = {2: "PHST", 7: "SPTH", 101: "TSHP"}
@@ -38,8 +39,7 @@ def check_timing(seed, ledger):
     require(conditions == ledger["order"] == list(TIMING_ORDERS[seed]),
             f"Seed {seed}: invalid timing conditions")
     for row in ledger["attempts"]:
-        case = f"Seed {seed}, condition {row['condition']}"
-        require(row["execution"] == "collected" and row["valid"] is True, f"{case}: invalid trial")
-        require(row["collector_errors"] == [], f"{case}: collector errors")
-        for step in ("cleanup", "recovery", "reset"):
-            require(row[step] == "passed", f"{case}: {step} failed")
+        try:
+            require_complete_trial(row)
+        except ValueError as exc:
+            raise ValueError(f"Seed {seed}: {exc}") from exc

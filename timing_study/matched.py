@@ -8,16 +8,11 @@ import threading
 import time
 import uuid
 
-from diagnosis import benchmark_contracts as contract
 from diagnosis import benchmark_pilot as pilot
-from diagnosis import benchmark_replay as benchmark
 from diagnosis.pilot_runtime import Runtime, SafetyError, COMPOSE_FILES, ROOT, SOCKET, local_command
-from diagnosis.paired_evaluation import ARMS
-from diagnosis.pilot_comparison import direct_health
+from timing_study.replay import STAGES, predictions
 
 LATER_US = 4_000_000
-STAGES = {"dependency_request_started", "dependency_request_failed",
-          "dependency_request_succeeded", "request_received", "response_ready"}
 FLAG = "/tmp/study-delay-once"
 
 
@@ -84,36 +79,30 @@ def collect(rt, connection=False):
     return captured, matched, errors
 
 
-def predictions(slots, events, cutoff, connection=False):
-    available = tuple(contract.parse_telemetry(x) for x in slots
-                      if x["collected_us"] is not None and x["collected_us"] <= cutoff
-                      and x["end_us"] <= cutoff)
-    episode = contract.Episode("e1","b1",1,"completed",available)
-    results = benchmark.replay([episode])[0]["arms"]
-    choices = {arm: next(iter(row["outcome"]["ranked"]), row["outcome"]["status"])
-               for arm,row in results.items()}
-    choices["direct_health"] = direct_health(episode)
-    seen = {}
-    for e in events:
-        if e["name"] in STAGES and max(e["received_us"], e["event_us"]) <= cutoff:
-            seen.setdefault(e["name"], []).append(e["event_us"])
-    timing = choices[ARMS[-1][0]]
-    required = ["dependency_request_started", "request_received", "response_ready"]
-    complete = all(len(seen.get(k, [])) == 1 for k in required)
-    failed = any(x.kind=="request_status" and x.value==502 for x in available)
-    if failed and complete and timing == "insufficient_evidence":
-        start,arrival,ready = [seen[k][0] for k in required]
-        ingress,processing = arrival-start,ready-arrival
-        if 0 <= ingress <= 30_000 and processing >= 90_000:
-            timing = "slow_backend_processing"
-        elif ingress >= 90_000 and 0 <= processing <= 30_000:
-            timing = "non_policy_path_failure"
-    choices["security_plus_timing"] = timing
-    result = dict(decisions=choices, timing_complete=complete, visible_events=sorted(seen))
-    if connection:
-        from timing_study.connection import extend
-        return extend(result,slots,events,cutoff)
-    return result
+def finish_attempt(runtime, row, intent):
+    """Stop at the first failed recovery step and retain the original trial error."""
+    step = "reset"
+    try:
+        if intent is not None:
+            step = "cleanup"
+            runtime.cleanup()
+            if row["condition"] == "S":
+                runtime.verify_backend_identity()
+                runtime.docker(
+                    "exec", runtime.backend, "python", "-c",
+                    f"from pathlib import Path; Path('{FLAG}').unlink(missing_ok=True)",
+                )
+            row[step] = "passed"
+            step = "recovery"
+            runtime.ready()
+            row[step] = "passed"
+        step = "reset"
+        runtime.reset()
+        row[step] = "passed"
+    except BaseException as exc:
+        row[step] = "failed"
+        row["recovery_error"] = repr(exc)
+        raise
 
 
 def run(root, seed, connection=False):
@@ -189,17 +178,7 @@ def run(root, seed, connection=False):
             raise
         finally:
             try:
-                if intent is not None:
-                    rt.cleanup()
-                    if condition=="S":
-                        rt.verify_backend_identity()
-                        rt.docker("exec",rt.backend,"python","-c",
-                                  f"from pathlib import Path; Path('{FLAG}').unlink(missing_ok=True)")
-                    row["cleanup"]="passed"
-                    rt.ready()
-                    row["recovery"]="passed"
-                rt.reset()
-                row["reset"]="passed"
+                finish_attempt(rt, row, intent)
             finally:
                 save()
     return ledger
